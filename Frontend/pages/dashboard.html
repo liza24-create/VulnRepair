@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Zero Day Attack</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VulnRepair - Dashboard</title>
 
-      <meta name="description" content="User Dashboard for VulnRepair.">
-      <meta name="author" content="YG">
+    <meta name="description" content="User Dashboard for VulnRepair.">
+    <meta name="author" content="YG">
 
-      <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
   </head>
   <body>
     <header>
-      <div class="logo">Zero Day Attack</div>
+      <div class="logo">VulnRepair Management System</div>
 
       <nav>
         <ul>
@@ -38,8 +39,31 @@
     <main>
       <h1>Welcome to Dashboard, <span id="userGreeting"></span>!!</h1>
 
-    
+      <!-- Tabs by roles: 1-Admin, 2-Manager, 3-Tester, 4-Developer -->
+      <div class="tabs-bar" id="tabsBar">
+          <button class="tab-btn" data-table="users" data-roles="1">Users</button>
+          <button class="tab-btn" data-table="organizations" data-roles="1">Organizations</button>
+          <button class="tab-btn" data-table="projects" data-roles="1,2">Projects</button>
+          <button class="tab-btn" data-table="tests" data-roles="1,2,3,4">Tests</button>
+          <button class="tab-btn" data-table="solutions" data-roles="1,2,4">Solutions</button>
+      </div>
 
+      <!-- Management Toolbar -->
+      <div class="toolbar">
+          <button id="btnCreate">➕ Create</button>
+          <button id="btnEdit" disabled>✏️ Edit</button>
+          <button id="btnDelete" disabled>🗑️ Delete</button>
+          <button id="btnRefresh">🔄 Refresh</button>
+          <span id="lastUpdate" style="font-size: 12px; color: gray;"></span>
+      </div>
+
+      <!-- DB Tables info -->
+      <div class="table-container">
+          <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+          </table>
+      </div>
     </main>
         
       <footer>
@@ -47,9 +71,10 @@
         <p>Have questions about Zero Day Attack? Write to me at <br>
           <a href="mailto:yelyzaveta.golushkova@knf.stud.vu.lt?subject=Question%20about%20Zero%20Day%20Attack" class="my-email">yelyzaveta.golushkova@knf.stud.vu.lt</a>
         </p>
-        <p> Feedback & Contact Form: <a href="pages/feedback.html" class="my-email">Click here</a></p>
+        <p> Feedback & Contact Form: <a href="feedback.html" class="my-email">Click here</a></p>
       </footer>
 
       <script src="../js/auth.js"></script>
+      <script src="../js/dashboard.js"></script>
   </body>
 </html>
